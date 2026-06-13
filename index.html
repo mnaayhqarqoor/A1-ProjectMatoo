@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ألعاب PS5 & PS4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #0d0d3e 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        header {
+            background: linear-gradient(90deg, #003791 0%, #0070d1 100%);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 112, 209, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .game-card {
+            background: linear-gradient(145deg, #1e1e5e 0%, #2a2a7e 100%);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: #0070d1;
+            box-shadow: 0 15px 40px rgba(0, 112, 209, 0.4);
+        }
+
+        .game-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .game-title {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #00d4ff;
+        }
+
+        .game-description {
+            font-size: 0.95em;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .platform-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #003791;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .play-btn {
+            background: linear-gradient(90deg, #0070d1 0%, #00d4ff 100%);
+            border: none;
+            padding: 12px 30px;
+            color: white;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Game Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1a1a4e;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 900px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #ff4444;
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #ff6666;
+            transform: rotate(90deg);
+        }
+
+        .game-canvas {
+            background: #000;
+            border: 3px solid #0070d1;
+            border-radius: 10px;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .game-info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 2em;
+            color: #00d4ff;
+            margin: 10px 0;
+        }
+
+        .controls-info {
+            background: #0d0d3e;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #0a0a2e;
+            margin-top: 50px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎮 ألعاب PS5 & PS4</h1>
+        <p>مجموعة رائعة من الألعاب البسيطة والممتعة</p>
+    </header>
+
+    <div class="container">
+        <div class="games-grid">
+            <!-- Pong Ball vs Bot -->
+            <div class="game-card" onclick="openGame('pong')">
+                <div class="game-icon">🏓</div>
+                <h3 class="game-title">Pong Ball vs Bot</h3>
+                <p class="game-description">لعبة كلاسيكية مذهلة! تحكم في المضرب وهزم الروبوت في مباراة مثيرة.</p>
+                <span class="platform-badge">PS5 / PS4</span>
+                <button class="play-btn">العب الآن</button>
+            </div>
+
+            <!-- Snake Game -->
+            <div class="game-card" onclick="openGame('snake')">
+                <div class="game-icon">🐍</div>
+                <h3 class="game-title">Snake Challenge</h3>
+                <p class="game-description">قم بتوجيه الثعبان لتناول الطعام والنمو دون الاصطدام بالجدران أو نفسك!</p>
+                <span class="platform-badge">PS5 / PS4</span>
+                <button class="play-btn">العب الآن</button>
+            </div>
+
+            <!-- Breakout -->
+            <div class="game-card" onclick="openGame('breakout')">
+                <div class="game-icon">🧱</div>
+                <h3 class="game-title">Breakout Master</h3>
+                <p class="game-description">حطم جميع الطوب باستخدام الكرة والمضرب. كم مستوى يمكنك إكماله؟</p>
+                <span class="platform-badge">PS5 / PS4</span>
+                <button class="play-btn">العب الآن</button>
+            </div>
+
+            <!-- Space Invaders -->
+            <div class="game-card" onclick="openGame('space')">
+                <div class="game-icon">🚀</div>
+                <h3 class="game-title">Space Defender</h3>
+                <p class="game-description">دافع عن الأرض ضد الغزاة الفضائيين! أطلق النار عليهم قبل أن يصلوا إليك.</p>
+                <span class="platform-badge">PS5 / PS4</span>
+                <button class="play-btn">العب الآن</button>
+            </div>
+
+            <!-- Memory Game -->
+            <div class="game-card" onclick="openGame('memory')">
+                <div class="game-icon">🧠</div>
+                <h3 class="game-title">Memory Match</h3>
+                <p class="game-description">اختبر ذاكرتك! اعثر على الأزواج المتطابقة في أسرع وقت ممكن.</p>
+                <span class="platform-badge">PS5 / PS4</span>
+                <button class="play-btn">العب الآن</button>
+            </div>
+
+            <!-- Tic Tac Toe -->
+            <div class="game-card" onclick="openGame('tictactoe')">
+                <div class="game-icon">⭕</div>
+                <h3 class="game-title">Tic Tac Toe</h3>
+                <p class="game-description">العبة X و O الكلاسيكية. هل يمكنك هزيمة الذكاء الاصطناعي؟</p>
+                <span class="platform-badge">PS5 / PS4</span>
+                <button class="play-btn">العب الآن</button>
+            </div>
+
+            <!-- Racing Game -->
+            <div class="game-card" onclick="openGame('racing')">
+                <div class="game-icon">🏎️</div>
+                <h3 class="game-title">Speed Racer</h3>
+                <p class="game-description">سباق سريع ومثير! تجنب العقبات وحقق أعلى سرعة.</p>
+                <span class="platform-badge">PS5 / PS4</span>
+                <button class="play-btn">العب الآن</button>
+            </div>
+
+            <!-- Jump Game -->
+            <div class="game-card" onclick="openGame('jump')">
+                <div class="game-icon">🦘</div>
+                <h3 class="game-title">Jump Hero</h3>
+                <p class="game-description">اقفز فوق العقبات في هذا اللعبة الممتعة والمليئة بالتحديات!</p>
+                <span class="platform-badge">PS5 / PS4</span>
+                <button class="play-btn">العب الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Modal -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeGame()">×</button>
+            <div id="gameContainer"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 ألعاب PS5 & PS4 - جميع الحقوق محفوظة</p>
+        <p>استمتع باللعب! 🎮</p>
+    </footer>
+
+    <script>
+        let gameInterval = null;
+        let currentGame = null;
+
+        function openGame(gameType) {
+            const modal = document.getElementById('gameModal');
+            const container = document.getElementById('gameContainer');
+            modal.style.display = 'flex';
+            
+            switch(gameType) {
+                case 'pong':
+                    loadPongGame(container);
+                    break;
+                case 'snake':
+                    loadSnakeGame(container);
+                    break;
+                case 'breakout':
+                    loadBreakoutGame(container);
+                    break;
+                case 'space':
+                    loadSpaceGame(container);
+                    break;
+                case 'memory':
+                    loadMemoryGame(container);
+                    break;
+                case 'tictactoe':
+                    loadTicTacToeGame(container);
+                    break;
+                case 'racing':
+                    loadRacingGame(container);
+                    break;
+                case 'jump':
+                    loadJumpGame(container);
+                    break;
+            }
+            currentGame = gameType;
+        }
+
+        function closeGame() {
+            const modal = document.getElementById('gameModal');
+            modal.style.display = 'none';
+            const container = document.getElementById('gameContainer');
+            container.innerHTML = '';
+            if (gameInterval) {
+                clearInterval(gameInterval);
+                gameInterval = null;
+            }
+            currentGame = null;
+        }
+
+        // Pong Game
+        function loadPongGame(container) {
+            container.innerHTML = `
+                <div class="game-info">
+                    <h2>Pong Ball vs Bot</h2>
+                    <div class="score-display">اللاعب: <span id="playerScore">0</span> | الروبوت: <span id="botScore">0</span></div>
+                </div>
+                <canvas id="pongCanvas" class="game-canvas" width="800" height="500"></canvas>
+                <div class="controls-info">
+                    <p>التحكم: استخدم الماوس أو اللمس لتحريك المضرب</p>
+                    <button class="play-btn" onclick="startPong()">ابدأ اللعبة</button>
+                </div>
+            `;
+
+            const canvas = document.getElementById('pongCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            let playerY = 225;
+            let botY = 225;
+            let ballX = 400;
+            let ballY = 250;
+            let ballSpeedX = 5;
+            let ballSpeedY = 3;
+            let playerScore = 0;
+            let botScore = 0;
+            let gameRunning = false;
+
+            const paddleWidth = 15;
+            const paddleHeight = 100;
+            const ballSize = 10;
+
+            function drawPong() {
+                ctx.fillStyle = '#000';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Net
+                ctx.setLineDash([10, 10]);
+                ctx.strokeStyle = '#fff';
+                ctx.beginPath();
+                ctx.moveTo(400, 0);
+                ctx.lineTo(400, 500);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                // Player paddle
+                ctx.fillStyle = '#00d4ff';
+                ctx.fillRect(20, playerY, paddleWidth, paddleHeight);
+                
+                // Bot paddle
+                ctx.fillStyle = '#ff4444';
+                ctx.fillRect(765, botY, paddleWidth, paddleHeight);
+                
+                // Ball
+                ctx.fillStyle = '#fff';
+                ctx.beginPath();
+                ctx.arc(ballX, ballY, ballSize, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function updatePong() {
+                if (!gameRunning) return;
+                
+                ballX += ballSpeedX;
+                ballY += ballSpeedY;
+                
+                // Ball collision with top/bottom
+                if (ballY <= ballSize || ballY >= canvas.height - ballSize) {
+                    ballSpeedY = -ballSpeedY;
+                }
+                
+                // Player paddle collision
+                if (ballX <= 35 + ballSize && ballY >= playerY && ballY <= playerY + paddleHeight) {
+                    ballSpeedX = Math.abs(ballSpeedX) + 0.5;
+                }
+                
+                // Bot paddle collision
+                if (ballX >= canvas.width - 35 - ballSize && ballY >= botY && ballY <= botY + paddleHeight) {
+                    ballSpeedX = -Math.abs(ballSpeedX) - 0.5;
+                }
+                
+                // Scoring
+                if (ballX < 0) {
+                    botScore++;
+                    document.getElementById('botScore').textContent = botScore;
+                    resetBall();
+                } else if (ballX > canvas.width) {
+                    playerScore++;
+                    document.getElementById('playerScore').textContent = playerScore;
+                    resetBall();
+                }
+                
+                // Bot AI
+                const botCenter = botY + paddleHeight / 2;
+                if (botCenter < ballY - 30) {
+                    botY += 4;
+                } else if (botCenter > ballY + 30) {
+                    botY -= 4;
+                }
+                botY = Math.max(0, Math.min(canvas.height - paddleHeight, botY));
+            }
+
+            function resetBall() {
+                ballX = canvas.width / 2;
+                ballY = canvas.height / 2;
+                ballSpeedX = (Math.random() > 0.5 ? 5 : -5);
+                ballSpeedY = (Math.random() * 6 - 3);
+            }
+
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                playerY = e.clientY - rect.top - paddleHeight / 2;
+                playerY = Math.max(0, Math.min(canvas.height - paddleHeight, playerY));
+            });
+
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                playerY = e.touches[0].clientY - rect.top - paddleHeight / 2;
+                playerY = Math.max(0, Math.min(canvas.height - paddleHeight, playerY));
+            });
+
+            window.startPong = function() {
+                gameRunning = true;
+                playerScore = 0;
+                botScore = 0;
+                document.getElementById('playerScore').textContent = '0';
+                document.getElementById('botScore').textContent = '0';
+                resetBall();
+                
+                if (gameInterval) clearInterval(gameInterval);
+                gameInterval = setInterval(() => {
+                    updatePong();
+                    drawPong();
+                }, 1000 / 60);
+            };
+
+            drawPong();
+        }
+
+        // Snake Game
+        function loadSnakeGame(container) {
+            container.innerHTML = `
+                <div class="game-info">
+                    <h2>Snake Challenge</h2>
+                    <div class="score-display">النتيجة: <span id="snakeScore">0</span></div>
+                </div>
+                <canvas id="snakeCanvas" class="game-canvas" width="600" height="400"></canvas>
+                <div class="controls-info">
+                    <p>التحكم: استخدم الأسهم للحركة</p>
+                    <button class="play-btn" onclick="startSnake()">ابدأ اللعبة</button>
+                </div>
+            `;
+
+            const canvas = document.getElementById('snakeCanvas');
+            const ctx = canvas.getContext('2d');
+            const gridSize = 20;
+            let snake = [{x: 300, y: 200}];
+            let food = {x: 0, y: 0};
+            let direction = 'right';
+            let score = 0;
+            let gameRunning = false;
+
+            function placeFood() {
+                food.x = Math.floor(Math.random() * (canvas.width / gridSize)) * gridSize;
+                food.y = Math.floor(Math.random() * (canvas.height / gridSize)) * gridSize;
+            }
+
+            function drawSnake() {
+                ctx.fillStyle = '#000';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#00ff00';
+                snake.forEach(segment => {
+                    ctx.fillRect(segment.x, segment.y, gridSize - 2, gridSize - 2);
+                });
+                
+                ctx.fillStyle = '#ff0000';
+                ctx.fillRect(food.x, food.y, gridSize - 2, gridSize - 2);
+            }
+
+            function updateSnake() {
+                if (!gameRunning) return;
+                
+                const head = {x: snake[0].x, y: snake[0].y};
+                
+                switch(direction) {
+                    case 'up': head.y -= gridSize; break;
+                    case 'down': head.y += gridSize; break;
+                    case 'left': head.x -= gridSize; break;
+                    case 'right': head.x += gridSize; break;
+                }
+                
+                // Check collisions
+                if (head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height ||
+                    snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+                    gameRunning = false;
+                    alert('انتهت اللعبة! نتيجتك: ' + score);
+                    return;
+                }
+                
+                snake.unshift(head);
+                
+                if (head.x === food.x && head.y === food.y) {
+                    score += 10;
+                    document.getElementById('snakeScore').textContent = score;
+                    placeFood();
+                } else {
+                    snake.pop();
+                }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (currentGame !== 'snake') return;
+                switch(e.key) {
+                    case 'ArrowUp': if (direction !== 'down') direction = 'up'; break;
+                    case 'ArrowDown': if (direction !== 'up') direction = 'down'; break;
+                    case 'ArrowLeft': if (direction !== 'right') direction = 'left'; break;
+                    case 'ArrowRight': if (direction !== 'left') direction = 'right'; break;
+                }
+            });
+
+            window.startSnake = function() {
+                gameRunning = true;
+                snake = [{x: 300, y: 200}];
+                direction = 'right';
+                score = 0;
+                document.getElementById('snakeScore').textContent = '0';
+                placeFood();
+                
+                if (gameInterval) clearInterval(gameInterval);
+                gameInterval = setInterval(() => {
+                    updateSnake();
+                    drawSnake();
+                }, 100);
+            };
+
+            placeFood();
+            drawSnake();
+        }
+
+        // Breakout Game
+        function loadBreakoutGame(container) {
+            container.innerHTML = `
+                <div class="game-info">
+                    <h2>Breakout Master</h2>
+                    <div class="score-display">النتيجة: <span id="breakoutScore">0</span></div>
+                </div>
+                <canvas id="breakoutCanvas" class="game-canvas" width="600" height="500"></canvas>
+                <div class="controls-info">
+                    <p>التحكم: استخدم الماوس أو الأسهم لتحريك المضرب</p>
+                    <button class="play-btn" onclick="startBreakout()">ابدأ اللعبة</button>
+                </div>
+            `;
+
+            const canvas = document.getElementById('breakoutCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            let paddleX = 275;
+            let ballX = 300;
+            let ballY = 400;
+            let ballSpeedX = 4;
+            let ballSpeedY = -4;
+            let score = 0;
+            let gameRunning = false;
+            
+            const paddleWidth = 100;
+            const paddleHeight = 15;
+            const ballSize = 8;
+            
+            // Create bricks
+            const brickRows = 5;
+            const brickCols = 8;
+            const brickWidth = 65;
+            const brickHeight = 20;
+            const bricks = [];
+            
+            for (let r = 0; r < brickRows; r++) {
+                bricks[r] = [];
+                for (let c = 0; c < brickCols; c++) {
+                    bricks[r][c] = { x: c * (brickWidth + 10) + 25, y: r * (brickHeight + 10) + 30, status: 1 };
+                }
+            }
+
+            function drawBreakout() {
+                ctx.fillStyle = '#000';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Draw bricks
+                const colors = ['#ff0000', '#ff7f00', '#ffff00', '#00ff00', '#0000ff'];
+                for (let r = 0; r < brickRows; r++) {
+                    for (let c = 0; c < brickCols; c++) {
+                        if (bricks[r][c].status === 1) {
+                            ctx.fillStyle = colors[r];
+                            ctx.fillRect(bricks[r][c].x, bricks[r][c].y, brickWidth, brickHeight);
+                        }
+                    }
+                }
+                
+                // Draw paddle
+                ctx.fillStyle = '#00d4ff';
+                ctx.fillRect(paddleX, canvas.height - paddleHeight - 10, paddleWidth, paddleHeight);
+                
+                // Draw ball
+                ctx.fillStyle = '#fff';
+                ctx.beginPath();
+                ctx.arc(ballX, ballY, ballSize, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function updateBreakout() {
+                if (!gameRunning) return;
+                
+                ballX += ballSpeedX;
+                ballY += ballSpeedY;
+                
+                // Wall collisions
+                if (ballX <= ballSize || ballX >= canvas.width - ballSize) {
+                    ballSpeedX = -ballSpeedX;
+                }
+                if (ballY <= ballSize) {
+                    ballSpeedY = -ballSpeedY;
+                }
+                
+                // Paddle collision
+                if (ballY >= canvas.height - paddleHeight - 10 - ballSize &&
+                    ballX >= paddleX && ballX <= paddleX + paddleWidth) {
+                    ballSpeedY = -Math.abs(ballSpeedY);
+                }
+                
+                // Ball out
+                if (ballY >= canvas.height) {
+                    gameRunning = false;
+                    alert('انتهت اللعبة! نتيجتك: ' + score);
+                    return;
+                }
+                
+                // Brick collisions
+                for (let r = 0; r < brickRows; r++) {
+                    for (let c = 0; c < brickCols; c++) {
+                        if (bricks[r][c].status === 1) {
+                            if (ballX >= bricks[r][c].x && ballX <= bricks[r][c].x + brickWidth &&
+                                ballY >= bricks[r][c].y && ballY <= bricks[r][c].y + brickHeight) {
+                                ballSpeedY = -ballSpeedY;
+                                bricks[r][c].status = 0;
+                                score += 10;
+                                document.getElementById('breakoutScore').textContent = score;
+                                
+                                // Check win
+                                if (bricks.flat().every(b => b.status === 0)) {
+                                    gameRunning = false;
+                                    alert('مبروك! فزت! نتيجتك: ' + score);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                paddleX = e.clientX - rect.top - paddleWidth / 2;
+                paddleX = Math.max(0, Math.min(canvas.width - paddleWidth, paddleX));
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (currentGame !== 'breakout') return;
+                if (e.key === 'ArrowLeft') paddleX -= 30;
+                if (e.key === 'ArrowRight') paddleX += 30;
+                paddleX = Math.max(0, Math.min(canvas.width - paddleWidth, paddleX));
+            });
+
+            window.startBreakout = function() {
+                gameRunning = true;
+                score = 0;
+                document.getElementById('breakoutScore').textContent = '0';
+                ballX = 300;
+                ballY = 400;
+                ballSpeedX = 4;
+                ballSpeedY = -4;
+                
+                // Reset bricks
+                for (let r = 0; r < brickRows; r++) {
+                    for (let c = 0; c < brickCols; c++) {
+                        bricks[r][c].status = 1;
+                    }
+                }
+                
+                if (gameInterval) clearInterval(gameInterval);
+                gameInterval = setInterval(() => {
+                    updateBreakout();
+                    drawBreakout();
+                }, 1000 / 60);
+            };
+
+            drawBreakout();
+        }
+
+        // Space Invaders Game
+        function loadSpaceGame(container) {
+            container.innerHTML = `
+                <div class="game-info">
+                    <h2>Space Defender</h2>
+                    <div class="score-display">النتيجة: <span id="spaceScore">0</span></div>
+                </div>
+                <canvas id="spaceCanvas" class="game-canvas" width="600" height="500"></canvas>
+                <div class="controls-info">
+                    <p>التحكم: الأسهم للحركة، المسافة لإطلاق النار</p>
+                    <button class="play-btn" onclick="startSpace()">ابدأ اللعبة</button>
+                </div>
+            `;
+
+            const canvas = document.getElementById('spaceCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            let playerX = 275;
+            let bullets = [];
+            let aliens = [];
+            let alienDirection = 1;
+            let score = 0;
+            let gameRunning = false;
+            
+            const playerWidth = 50;
+            const playerHeight = 30;
+            
+            // Create aliens
+            for (let row = 0; row < 4; row++) {
+                for (let col = 0; col < 8; col++) {
+                    aliens.push({
+                        x: col * 60 + 50,
+                        y: row * 40 + 30,
+                        width: 40,
+                        height: 30,
+                        alive: true
+                    });
+                }
+            }
+
+            function drawSpace() {
+                ctx.fillStyle = '#000';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Stars
+                ctx.fillStyle = '#fff';
+                for (let i = 0; i < 50; i++) {
+                    ctx.fillRect((i * 37) % canvas.width, (i * 23) % canvas.height, 2, 2);
+                }
+                
+                // Player
+                ctx.fillStyle = '#00d4ff';
+                ctx.beginPath();
+                ctx.moveTo(playerX + playerWidth/2, 450);
+                ctx.lineTo(playerX, 480);
+                ctx.lineTo(playerX + playerWidth, 480);
+                ctx.closePath();
+                ctx.fill();
+                
+                // Bullets
+                ctx.fillStyle = '#ff0';
+                bullets.forEach(bullet => {
+                    ctx.fillRect(bullet.x, bullet.y, 4, 15);
+                });
+                
+                // Aliens
+                ctx.fillStyle = '#ff4444';
+                aliens.forEach(alien => {
+                    if (alien.alive) {
+                        ctx.fillRect(alien.x, alien.y, alien.width, alien.height);
+                        // Eyes
+                        ctx.fillStyle = '#000';
+                        ctx.fillRect(alien.x + 10, alien.y + 8, 5, 5);
+                        ctx.fillRect(alien.x + 25, alien.y + 8, 5, 5);
+                        ctx.fillStyle = '#ff4444';
+                    }
+                });
+            }
+
+            function updateSpace() {
+                if (!gameRunning) return;
+                
+                // Move bullets
+                bullets = bullets.filter(bullet => {
+                    bullet.y -= 8;
+                    return bullet.y > 0;
+                });
+                
+                // Move aliens
+                let hitEdge = false;
+                aliens.forEach(alien => {
+                    if (alien.alive) {
+                        alien.x += alienDirection * 1.5;
+                        if (alien.x <= 0 || alien.x + alien.width >= canvas.width) {
+                            hitEdge = true;
+                        }
+                    }
+                });
+                
+                if (hitEdge) {
+                    alienDirection = -alienDirection;
+                    aliens.forEach(alien => {
+                        alien.y += 20;
+                    });
+                }
+                
+                // Check bullet-alien collisions
+                bullets.forEach(bullet => {
+                    aliens.forEach(alien => {
+                        if (alien.alive && 
+                            bullet.x >= alien.x && bullet.x <= alien.x + alien.width &&
+                            bullet.y >= alien.y && bullet.y <= alien.y + alien.height) {
+                            alien.alive = false;
+                            bullet.y = -100;
+                            score += 10;
+                            document.getElementById('spaceScore').textContent = score;
+                        }
+                    });
+                });
+                
+                // Check if aliens reached player
+                aliens.forEach(alien => {
+                    if (alien.alive && alien.y + alien.height >= 450) {
+                        gameRunning = false;
+                        alert('انتهت اللعبة! نتيجتك: ' + score);
+                    }
+                });
+                
+                // Check win
+                if (aliens.every(alien => !alien.alive)) {
+                    gameRunning = false;
+                    alert('مبروك! فزت! نتيجتك: ' + score);
+                }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (currentGame !== 'space') return;
+                if (e.key === 'ArrowLeft') playerX -= 20;
+                if (e.key === 'ArrowRight') playerX += 20;
+                if (e.key === ' ' && gameRunning) {
+                    bullets.push({x: playerX + playerWidth/2 - 2, y: 450});
+                }
+                playerX = Math.max(0, Math.min(canvas.width - playerWidth, playerX));
+            });
+
+            window.startSpace = function() {
+                gameRunning = true;
+                score = 0;
+                document.getElementById('spaceScore').textContent = '0';
+                bullets = [];
+                alienDirection = 1;
+                
+                // Reset aliens
+                aliens = [];
+                for (let row = 0; row < 4; row++) {
+                    for (let col = 0; col < 8; col++) {
+                        aliens.push({
+                            x: col * 60 + 50,
+                            y: row * 40 + 30,
+                            width: 40,
+                            height: 30,
+                            alive: true
+                        });
+                    }
+                }
+                
+                if (gameInterval) clearInterval(gameInterval);
+                gameInterval = setInterval(() => {
+                    updateSpace();
+                    drawSpace();
+                }, 1000 / 60);
+            };
+
+            drawSpace();
+        }
+
+        // Memory Game
+        function loadMemoryGame(container) {
+            container.innerHTML = `
+                <div class="game-info">
+                    <h2>Memory Match</h2>
+                    <div class="score-display">الحركات: <span id="memoryMoves">0</span></div>
+                </div>
+                <div id="memoryBoard" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 500px; margin: 20px auto;"></div>
+                <div class="controls-info">
+                    <button class="play-btn" onclick="startMemory()">ابدأ لعبة جديدة</button>
+                </div>
+            `;
+
+            const emojis = ['🎮', '🎲', '🎯', '🎪', '🎨', '🎭', '🎬', '🎸'];
+            let cards = [];
+            let flippedCards = [];
+            let matchedPairs = 0;
+            let moves = 0;
+            let canFlip = true;
+
+            window.startMemory = function() {
+                const board = document.getElementById('memoryBoard');
+                board.innerHTML = '';
+                cards = [...emojis, ...emojis];
+                cards.sort(() => Math.random() - 0.5);
+                flippedCards = [];
+                matchedPairs = 0;
+                moves = 0;
+                canFlip = true;
+                document.getElementById('memoryMoves').textContent = '0';
+
+                cards.forEach((emoji, index) => {
+                    const card = document.createElement('div');
+                    card.style.cssText = `
+                        background: linear-gradient(145deg, #1e1e5e, #2a2a7e);
+                        border-radius: 10px;
+                        height: 100px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 3em;
+                        cursor: pointer;
+                        transition: all 0.3s;
+                        border: 2px solid #0070d1;
+                    `;
+                    card.dataset.index = index;
+                    card.dataset.emoji = emoji;
+                    card.textContent = '?';
+                    card.onclick = () => flipCard(card);
+                    board.appendChild(card);
+                });
+            };
+
+            function flipCard(card) {
+                if (!canFlip || card.classList.contains('matched') || card === flippedCards[0]) return;
+                
+                card.textContent = card.dataset.emoji;
+                card.style.background = '#0070d1';
+                flippedCards.push(card);
+                
+                if (flippedCards.length === 2) {
+                    moves++;
+                    document.getElementById('memoryMoves').textContent = moves;
+                    canFlip = false;
+                    
+                    if (flippedCards[0].dataset.emoji === flippedCards[1].dataset.emoji) {
+                        flippedCards.forEach(c => {
+                            c.classList.add('matched');
+                            c.style.background = '#00ff00';
+                        });
+                        matchedPairs++;
+                        flippedCards = [];
+                        canFlip = true;
+                        
+                        if (matchedPairs === emojis.length) {
+                            setTimeout(() => alert(`مبروك! أنهيت اللعبة في ${moves} حركة`), 500);
+                        }
+                    } else {
+                        setTimeout(() => {
+                            flippedCards.forEach(c => {
+                                c.textContent = '?';
+                                c.style.background = 'linear-gradient(145deg, #1e1e5e, #2a2a7e)';
+                            });
+                            flippedCards = [];
+                            canFlip = true;
+                        }, 1000);
+                    }
+                }
+            }
+
+            startMemory();
+        }
+
+        // Tic Tac Toe Game
+        function loadTicTacToeGame(container) {
+            container.innerHTML = `
+                <div class="game-info">
+                    <h2>Tic Tac Toe</h2>
+                    <div class="score-display" id="tictactoeStatus">دورك: X</div>
+                </div>
+                <div id="tictactoeBoard" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 300px; margin: 20px auto;"></div>
+                <div class="controls-info">
+                    <button class="play-btn" onclick="startTicTacToe()">لعبة جديدة</button>
+                </div>
+            `;
+
+            let board = ['', '', '', '', '', '', '', '', ''];
+            let currentPlayer = 'X';
+            let gameActive = true;
+
+            window.startTicTacToe = function() {
+                const tboard = document.getElementById('tictactoeBoard');
+                tboard.innerHTML = '';
+                board = ['', '', '', '', '', '', '', '', ''];
+                currentPlayer = 'X';
+                gameActive = true;
+                document.getElementById('tictactoeStatus').textContent = 'دورك: X';
+
+                board.forEach((cell, index) => {
+                    const cellDiv = document.createElement('div');
+                    cellDiv.style.cssText = `
+                        background: linear-gradient(145deg, #1e1e5e, #2a2a7e);
+                        border-radius: 10px;
+                        height: 100px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 3em;
+                        cursor: pointer;
+                        border: 2px solid #0070d1;
+                        font-weight: bold;
+                    `;
+                    cellDiv.dataset.index = index;
+                    cellDiv.onclick = () => makeMove(index);
+                    tboard.appendChild(cellDiv);
+                });
+            };
+
+            function makeMove(index) {
+                if (board[index] !== '' || !gameActive) return;
+                
+                board[index] = currentPlayer;
+                const cells = document.querySelectorAll('#tictactoeBoard div');
+                cells[index].textContent = currentPlayer;
+                cells[index].style.color = currentPlayer === 'X' ? '#00d4ff' : '#ff4444';
+                
+                if (checkWin()) {
+                    document.getElementById('tictactoeStatus').textContent = `فاز ${currentPlayer}!`;
+                    gameActive = false;
+                    return;
+                }
+                
+                if (!board.includes('')) {
+                    document.getElementById('tictactoeStatus').textContent = 'تعادل!';
+                    gameActive = false;
+                    return;
+                }
+                
+                currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+                document.getElementById('tictactoeStatus').textContent = `دورك: ${currentPlayer}`;
+                
+                if (currentPlayer === 'O' && gameActive) {
+                    setTimeout(botMove, 500);
+                }
+            }
+
+            function botMove() {
+                const emptyIndices = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
+                if (emptyIndices.length > 0) {
+                    const randomIndex = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+                    makeMove(randomIndex);
+                }
+            }
+
+            function checkWin() {
+                const wins = [
+                    [0,1,2], [3,4,5], [6,7,8],
+                    [0,3,6], [1,4,7], [2,5,8],
+                    [0,4,8], [2,4,6]
+                ];
+                return wins.some(combo => 
+                    board[combo[0]] !== '' &&
+                    board[combo[0]] === board[combo[1]] &&
+                    board[combo[1]] === board[combo[2]]
+                );
+            }
+
+            startTicTacToe();
+        }
+
+        // Racing Game
+        function loadRacingGame(container) {
+            container.innerHTML = `
+                <div class="game-info">
+                    <h2>Speed Racer</h2>
+                    <div class="score-display">المسافة: <span id="raceDistance">0</span> م</div>
+                </div>
+                <canvas id="raceCanvas" class="game-canvas" width="400" height="500"></canvas>
+                <div class="controls-info">
+                    <p>التحكم: الأسهم يمين/يسار لتجنب العقبات</p>
+                    <button class="play-btn" onclick="startRacing()">ابدأ السباق</button>
+                </div>
+            `;
+
+            const canvas = document.getElementById('raceCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            let carX = 175;
+            let obstacles = [];
+            let distance = 0;
+            let speed = 5;
+            let gameRunning = false;
+            
+            const carWidth = 50;
+            const carHeight = 80;
+
+            function drawRacing() {
+                ctx.fillStyle = '#333';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Road lines
+                ctx.strokeStyle = '#fff';
+                ctx.setLineDash([20, 20]);
+                ctx.beginPath();
+                ctx.moveTo(100, 0);
+                ctx.lineTo(100, 500);
+                ctx.moveTo(300, 0);
+                ctx.lineTo(300, 500);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                // Car
+                ctx.fillStyle = '#00d4ff';
+                ctx.fillRect(carX, 400, carWidth, carHeight);
+                
+                // Obstacles
+                ctx.fillStyle = '#ff4444';
+                obstacles.forEach(obs => {
+                    ctx.fillRect(obs.x, obs.y, 50, 30);
+                });
+            }
+
+            function updateRacing() {
+                if (!gameRunning) return;
+                
+                distance += speed;
+                document.getElementById('raceDistance').textContent = Math.floor(distance / 10);
+                speed += 0.01;
+                
+                // Add obstacles
+                if (Math.random() < 0.03) {
+                    const lanes = [50, 150, 250];
+                    obstacles.push({
+                        x: lanes[Math.floor(Math.random() * lanes.length)],
+                        y: -30
+                    });
+                }
+                
+                // Move obstacles
+                obstacles = obstacles.filter(obs => {
+                    obs.y += speed;
+                    return obs.y < 500;
+                });
+                
+                // Check collisions
+                obstacles.forEach(obs => {
+                    if (carX < obs.x + 50 && carX + carWidth > obs.x &&
+                        400 < obs.y + 30 && 400 + carHeight > obs.y) {
+                        gameRunning = false;
+                        alert('تحطمت! المسافة: ' + Math.floor(distance / 10) + ' م');
+                    }
+                });
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (currentGame !== 'racing') return;
+                if (e.key === 'ArrowLeft') carX -= 30;
+                if (e.key === 'ArrowRight') carX += 30;
+                carX = Math.max(50, Math.min(300, carX));
+            });
+
+            window.startRacing = function() {
+                gameRunning = true;
+                distance = 0;
+                speed = 5;
+                obstacles = [];
+                carX = 175;
+                
+                if (gameInterval) clearInterval(gameInterval);
+                gameInterval = setInterval(() => {
+                    updateRacing();
+                    drawRacing();
+                }, 1000 / 60);
+            };
+
+            drawRacing();
+        }
+
+        // Jump Game
+        function loadJumpGame(container) {
+            container.innerHTML = `
+                <div class="game-info">
+                    <h2>Jump Hero</h2>
+                    <div class="score-display">النتيجة: <span id="jumpScore">0</span></div>
+                </div>
+                <canvas id="jumpCanvas" class="game-canvas" width="600" height="400"></canvas>
+                <div class="controls-info">
+                    <p>التحكم: المسافة أو انقر للقفز</p>
+                    <button class="play-btn" onclick="startJump()">ابدأ اللعبة</button>
+                </div>
+            `;
+
+            const canvas = document.getElementById('jumpCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            let playerY = 350;
+            let velocity = 0;
+            let gravity = 0.8;
+            let jumping = false;
+            let obstacles = [];
+            let score = 0;
+            let gameRunning = false;
+            
+            const playerSize = 40;
+
+            function drawJump() {
+                ctx.fillStyle = '#87CEEB';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Ground
+                ctx.fillStyle = '#228B22';
+                ctx.fillRect(0, 390, canvas.width, 10);
+                
+                // Player
+                ctx.fillStyle = '#00d4ff';
+                ctx.fillRect(100, playerY, playerSize, playerSize);
+                
+                // Obstacles
+                ctx.fillStyle = '#8B4513';
+                obstacles.forEach(obs => {
+                    ctx.fillRect(obs.x, 350, 30, 40);
+                });
+            }
+
+            function updateJump() {
+                if (!gameRunning) return;
+                
+                // Apply gravity
+                velocity += gravity;
+                playerY += velocity;
+                
+                // Ground collision
+                if (playerY >= 350) {
+                    playerY = 350;
+                    velocity = 0;
+                    jumping = false;
+                }
+                
+                // Move obstacles
+                obstacles = obstacles.filter(obs => {
+                    obs.x -= 6;
+                    return obs.x > -30;
+                });
+                
+                // Add obstacles
+                if (Math.random() < 0.02 && obstacles.length === 0 || 
+                    (obstacles.length > 0 && obstacles[obstacles.length - 1].x < 400)) {
+                    obstacles.push({x: 600});
+                }
+                
+                // Check collisions
+                obstacles.forEach(obs => {
+                    if (100 < obs.x + 30 && 100 + playerSize > obs.x &&
+                        playerY < 390 && playerY + playerSize > 350) {
+                        gameRunning = false;
+                        alert('انتهت اللعبة! نتيجتك: ' + score);
+                    }
+                });
+                
+                // Score
+                score++;
+                document.getElementById('jumpScore').textContent = Math.floor(score / 10);
+            }
+
+            function jump() {
+                if (!jumping && gameRunning) {
+                    velocity = -15;
+                    jumping = true;
+                }
+            }
+
+            canvas.addEventListener('click', jump);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === ' ' && currentGame === 'jump') jump();
+            });
+
+            window.startJump = function() {
+                gameRunning = true;
+                playerY = 350;
+                velocity = 0;
+                obstacles = [];
+                score = 0;
+                
+                if (gameInterval) clearInterval(gameInterval);
+                gameInterval = setInterval(() => {
+                    updateJump();
+                    drawJump();
+                }, 1000 / 60);
+            };
+
+            drawJump();
+        }
+    </script>
+</body>
+</html>
